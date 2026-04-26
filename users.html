@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users - Movie Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <div class="admin-sidebar">
+        <h3><i class="fas fa-cog"></i> Admin Panel</h3>
+        <nav class="admin-nav">
+            <a href="{{ url_for('admin') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="{{ url_for('admin_movies') }}"><i class="fas fa-film"></i> Movies</a>
+            <a href="{{ url_for('admin_users') }}" class="active"><i class="fas fa-users"></i> Users</a>
+        </nav>
+    </div>
+
+    <div class="admin-content">
+        <div class="admin-header">
+            <h1>Manage Users</h1>
+        </div>
+
+        <div class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="selectAll"></th>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td><input type="checkbox" class="user-checkbox" value="{{ user.id }}"></td>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.full_name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            <span class="badge {% if user.is_admin %}badge-admin{% else %}badge-user{% endif %}">
+                                {{ 'Admin' if user.is_admin else 'User' }}
+                            </span>
+                        </td>
+                        <td>{{ user.created_at.strftime('%Y-%m-%d') if user.created_at else 'N/A' }}</td>
+                        <td>
+                            <button class="btn-icon" onclick="toggleUserRole({{ user.id }}, {{ 'false' if user.is_admin else 'true' }})">
+                                <i class="fas fa-user-shield"></i>
+                            </button>
+                            <button class="btn-icon btn-danger" onclick="deleteUser({{ user.id }})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center">No users found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bulk-actions">
+            <button class="btn btn-secondary" onclick="bulkAction('make_admin')">Make Admin</button>
+            <button class="btn btn-secondary" onclick="bulkAction('remove_admin')">Remove Admin</button>
+            <button class="btn btn-danger" onclick="bulkAction('delete')">Delete Selected</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
+

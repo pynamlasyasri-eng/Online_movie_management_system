@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Movie Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <span class="avatar-initial">{{ session.user_name[0].upper() }}</span>
+        </div>
+        <div class="profile-info">
+            <h1>{{ session.user_name }}</h1>
+            <p><i class="fas fa-envelope"></i> {{ session.user_email or 'user@example.com' }}</p>
+            <span class="badge {% if session.is_admin %}badge-admin{% else %}badge-user{% endif %}">
+                {% if session.is_admin %}Admin{% else %}User{% endif %}
+            </span>
+        </div>
+    </div>
+
+    <div class="profile-stats">
+        <div class="stat-item">
+            <h3>12</h3>
+            <p>Watchlist</p>
+        </div>
+        <div class="stat-item">
+            <h3>28</h3>
+            <p>Favorites</p>
+        </div>
+        <div class="stat-item">
+            <h3>45</h3>
+            <p>Ratings</p>
+        </div>
+        <div class="stat-item">
+            <h3>8</h3>
+            <p>Reviews</p>
+        </div>
+    </div>
+
+    <div class="profile-content">
+        <div class="profile-card">
+            <h3><i class="fas fa-user-edit"></i> Edit Profile</h3>
+            <form id="profile-form" class="profile-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name" class="form-control" value="{{ session.user_name }}">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+
+        <div class="profile-card">
+            <h3><i class="fas fa-lock"></i> Change Password</h3>
+            <form id="password-form" class="profile-form">
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" name="current_password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" name="new_password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" name="confirm_password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}
+

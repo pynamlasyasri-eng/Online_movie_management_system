@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Movies - Movie Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <div class="admin-sidebar">
+        <h3><i class="fas fa-cog"></i> Admin Panel</h3>
+        <nav class="admin-nav">
+            <a href="{{ url_for('admin') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="{{ url_for('admin_movies') }}" class="active"><i class="fas fa-film"></i> Movies</a>
+            <a href="{{ url_for('admin_users') }}"><i class="fas fa-users"></i> Users</a>
+        </nav>
+    </div>
+
+    <div class="admin-content">
+        <div class="admin-header">
+            <h1>Manage Movies</h1>
+            <button class="btn btn-primary" onclick="openMovieModal()">
+                <i class="fas fa-plus"></i> Add Movie
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Poster</th>
+                        <th>Title</th>
+                        <th>Genre</th>
+                        <th>Rating</th>
+                        <th>Release Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for movie in movies %}
+                    <tr>
+                        <td>{{ movie.id }}</td>
+                        <td>
+                            {% if movie.poster_url %}
+                                <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" class="table-poster">
+                            {% else %}
+                                <div class="no-poster-small"><i class="fas fa-film"></i></div>
+                            {% endif %}
+                        </td>
+                        <td>{{ movie.title }}</td>
+                        <td>{{ movie.genre or 'N/A' }}</td>
+                        <td><i class="fas fa-star"></i> {{ movie.rating or 'N/A' }}</td>
+                        <td>{{ movie.release_date.strftime('%Y-%m-%d') if movie.release_date else 'N/A' }}</td>
+                        <td>
+                            {% if movie.is_trending %}<span class="badge badge-trending">Trending</span>{% endif %}
+                            {% if movie.is_upcoming %}<span class="badge badge-upcoming">Upcoming</span>{% endif %}
+                        </td>
+                        <td>
+                            <button class="btn-icon" onclick="editMovie({{ movie.id }})"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon btn-danger" onclick="deleteMovie({{ movie.id }})"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center">No movies found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+</div>
+
+<!-- Add/Edit Movie Modal -->
+<div id="movieModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="modalTitle">Add Movie</h2>
+        <form id="movieForm" enctype="multipart/form-data">
+            <input type="hidden" id="movieId" name="movie_id">
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label>Genre</label>
+                <input type="text" name="genre" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Release Date</label>
+                <input type="date" name="release_date" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Rating</label>
+                <input type="number" name="rating" class="form-control" step="0.1" min="0" max="10">
+            </div>
+            <div class="form-group">
+                <label>Language</label>
+                <input type="text" name="language" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Trailer URL</label>
+                <input type="url" name="trailer_url" class="form-control" placeholder="https://youtube.com/watch?v=...">
+            </div>
+            <div class="form-group">
+                <label>Poster</label>
+                <input type="file" name="poster" class="form-control" accept="image/*">
+            </div>
+            <div class="form-check">
+                <label><input type="checkbox" name="is_trending"> Trending</label>
+                <label><input type="checkbox" name="is_upcoming"> Upcoming</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Movie</button>
+        </form>
+    </div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

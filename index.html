@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Movie Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1><i class="fas fa-home"></i> Dashboard</h1>
+        <p>Welcome back, {{ session.user_name }}!</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <i class="fas fa-bookmark"></i>
+            <div class="stat-info">
+                <h3>12</h3>
+                <p>Watchlist</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-heart"></i>
+            <div class="stat-info">
+                <h3>28</h3>
+                <p>Favorites</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-star"></i>
+            <div class="stat-info">
+                <h3>45</h3>
+                <p>Ratings</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-comment"></i>
+            <div class="stat-info">
+                <h3>8</h3>
+                <p>Reviews</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="movies-section">
+        <div class="section-header">
+            <h2><i class="fas fa-fire"></i> Trending Movies</h2>
+            <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="movies-grid" id="trending-movies">
+            {% for movie in trending_movies %}
+            <div class="movie-card">
+                <div class="movie-poster">
+                    {% if movie.poster_url %}
+                        <img src="{{ movie.poster_url }}" alt="{{ movie.title }}">
+                    {% else %}
+                        <div class="no-poster"><i class="fas fa-film"></i></div>
+                    {% endif %}
+                    <div class="movie-overlay">
+                        <button class="btn-watchlist" onclick="addToWatchlist({{ movie.id }})">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite({{ movie.id }})">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <div class="movie-meta">
+                        <span class="genre">{{ movie.genre or 'N/A' }}</span>
+                        <span class="rating"><i class="fas fa-star"></i> {{ movie.rating or 'N/A' }}</span>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-film"></i>
+                <p>No trending movies yet</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="movies-section">
+        <div class="section-header">
+            <h2><i class="fas fa-clock"></i> Latest Movies</h2>
+            <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="movies-grid" id="latest-movies">
+            {% for movie in latest_movies %}
+            <div class="movie-card">
+                <div class="movie-poster">
+                    {% if movie.poster_url %}
+                        <img src="{{ movie.poster_url }}" alt="{{ movie.title }}">
+                    {% else %}
+                        <div class="no-poster"><i class="fas fa-film"></i></div>
+                    {% endif %}
+                    <div class="movie-overlay">
+                        <button class="btn-watchlist" onclick="addToWatchlist({{ movie.id }})">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="btn-favorite" onclick="toggleFavorite({{ movie.id }})">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <div class="movie-meta">
+                        <span class="genre">{{ movie.genre or 'N/A' }}</span>
+                        <span class="rating"><i class="fas fa-star"></i> {{ movie.rating or 'N/A' }}</span>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-film"></i>
+                <p>No movies added yet</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
+
